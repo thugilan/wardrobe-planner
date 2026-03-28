@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Wardrobe outfit planner - Plan your outfits intelligently with personalized suggestions">
+    <title>Wardrobe Planner - Smart Fashion Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L4 8V14C4 22 10 28 16 30C22 28 28 22 28 14V8L16 2Z" fill="currentColor"
+                        opacity="0.2" />
+                    <path d="M16 2L4 8V14C4 22 10 28 16 30C22 28 28 22 28 14V8L16 2Z" stroke="currentColor"
+                        stroke-width="2" stroke-linejoin="round" />
+                    <path d="M12 16L15 19L20 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span>Wardrobe Planner</span>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link active" data-page="landing">Home</a>
+                <a href="#" class="nav-link" data-page="wardrobe">Wardrobe</a>
+                <a href="#" class="nav-link" data-page="suggestions">Suggestions</a>
+                <a href="#" class="nav-link" data-page="collections">Collections</a>
+                <a href="#" class="nav-link" data-page="calendar">Calendar</a>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Landing Page -->
+        <section class="page active" id="landing-page">
+            <div class="landing-container">
+                <div class="landing-content">
+                    <h1 class="landing-title">Your Personal <span>Style</span> Assistant</h1>
+                    <p class="landing-subtitle">Outfit planning tailored to your wardrobe</p>
+                    <div class="gender-selection">
+                        <h2>Choose Your Style Profile</h2>
+                        <div class="gender-cards">
+                            <button class="gender-card" data-gender="women">
+                                <div class="gender-icon">
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="6" r="4" stroke="currentColor" stroke-width="1.5" />
+                                        <path d="M12 10V22M12 22L9 19M12 22L15 19" stroke="currentColor"
+                                            stroke-width="1.5" stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                                <h3>Women</h3>
+                                <p>Explore feminine fashion</p>
+                            </button>
+                            <button class="gender-card" data-gender="men">
+                                <div class="gender-icon">
+                                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" />
+                                        <path d="M18 6L12 12M18 6H14M18 6V10" stroke="currentColor" stroke-width="1.5"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                                <h3>Men</h3>
+                                <p>Discover masculine style</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wardrobe Upload Page -->
+        <section class="page" id="wardrobe-page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1>My Wardrobe</h1>
+                    <p>Upload ONE image of your wardrobe (hanging or folded clothes)</p>
+                </div>
+
+                <div class="upload-section">
+                    <div class="upload-area" id="uploadArea">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 15V3M12 3L8 7M12 3L16 7" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M2 17L2 19C2 20.1046 2.89543 21 4 21L20 21C21.1046 21 22 20.1046 22 19V17"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <h3>Drop your wardrobe image here or click to upload</h3>
+                        <p>Upload a photo of your hanging or folded clothes • JPG, PNG, WEBP (Max 10MB)</p>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                </div>
+
+                <div class="wardrobe-display" id="wardrobeDisplay">
+                    <!-- Wardrobe image will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Suggestions Page -->
+        <section class="page" id="suggestions-page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1>Outfit Suggestions</h1>
+                    <p>Curated outfit combinations from your wardrobe</p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="category-filters" id="categoryFilters" style="display: none;">
+                    <button class="category-btn active" data-category="all">All</button>
+                    <button class="category-btn" data-category="traditional">Traditional</button>
+                    <button class="category-btn" data-category="casual">Casual</button>
+                    <button class="category-btn" data-category="festive">Festive</button>
+                    <button class="category-btn" data-category="wedding">Wedding</button>
+                    <button class="category-btn" data-category="office">Office</button>
+                </div>
+
+                <div class="suggestions-controls">
+                    <button class="btn-primary" id="generateSuggestions">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                                stroke-linejoin="round" />
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2"
+                                stroke-linejoin="round" />
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Generate New Suggestions
+                    </button>
+                </div>
+
+                <div class="suggestions-grid" id="suggestionsGrid">
+                    <!-- Suggestions will be dynamically added here -->
+                </div>
+
+                <!-- Virtual Try-On Section -->
+                <div class="virtual-tryon-section" id="virtualTryonSection" style="display: none;">
+                    <div class="page-header">
+                        <h1>Virtual Try-On</h1>
+                        <p>See how outfits look on a mannequin</p>
+                    </div>
+                    <div class="tryon-container">
+                        <div class="mannequin-container" id="mannequinContainer">
+                            <!-- Mannequin will be rendered here -->
+                        </div>
+                        <div class="tryon-controls" id="tryonControls">
+                            <h3>Select an Outfit</h3>
+                            <div id="outfitSelectors">
+                                <!-- Outfit selectors will be added here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collections Page -->
+        <section class="page" id="collections-page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1>My Collections</h1>
+                    <p>Your saved favorite outfit combinations</p>
+                </div>
+
+                <div class="collections-grid" id="collectionsGrid">
+                    <!-- Saved collections will be dynamically added here -->
+                </div>
+
+                <div class="empty-state" id="emptyCollections">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none">
+                        <path d="M19 21L12 16L5 21V5C5 3.89543 5.89543 3 7 3H17C18.1046 3 19 3.89543 19 5V21Z"
+                            stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                    </svg>
+                    <h3>No saved collections yet</h3>
+                    <p>Save your favorite outfit combinations to see them here</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calendar Page -->
+        <section class="page" id="calendar-page">
+            <div class="page-container">
+                <div class="page-header">
+                    <h1>Outfit Calendar</h1>
+                    <p>Track what you wore and plan ahead</p>
+                </div>
+
+                <div class="calendar-controls">
+                    <button class="btn-icon" id="prevMonth">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <h2 id="currentMonth">January 2026</h2>
+                    <button class="btn-icon" id="nextMonth">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be dynamically generated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Outfit Modal -->
+    <div class="modal" id="outfitModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be dynamically added -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Environment / Config variables -->
+    <script src="app.js"></script>
+</body>
+
+</html>
